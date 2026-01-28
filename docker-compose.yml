@@ -1,0 +1,43 @@
+
+services:
+  influxdb:
+    image: influxdb:2.7
+    container_name: influxdb
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+    env_file:
+      - .env
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - influxdb
+    volumes:
+      - grafana-data:/var/lib/grafana
+    env_file:
+      - .env
+
+  crypto-collector:
+    build: ./crypto-collector
+    container_name: crypto-collector
+    depends_on:
+      - influxdb
+    env_file:
+      - .env
+
+  vuelos-collector:
+    build: ./vuelos-collector
+    container_name: vuelos-collector
+    depends_on:
+      - influxdb
+    env_file:
+      - .env
+
+volumes:
+  influxdb-data:
+  grafana-data:

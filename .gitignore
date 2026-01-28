@@ -1,0 +1,4 @@
+grafana/
+influxdb/
+.env
+__pycache__/
